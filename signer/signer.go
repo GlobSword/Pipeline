@@ -121,6 +121,9 @@ func main() {
 	in := make(chan interface{})
 	out := make(chan interface{})
 
+	ExecutePipeline(SingleHash, MultiHash, CombineResults) // Запускаем конвейер с тремя
+	// этапами
+
 	go func() { // Запускаем горутину для подачи данных
 		defer close(in)
 		for _, data := range inputData {
@@ -128,8 +131,6 @@ func main() {
 		}
 	}()
 
-	go ExecutePipeline(SingleHash, MultiHash, CombineResults) // Запускаем конвейер с тремя
-	// этапами
 	for result := range out { // Получаем и выводим результат
 		fmt.Println("Финальный результат:", result)
 	}
